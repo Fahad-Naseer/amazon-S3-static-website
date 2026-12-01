@@ -10,8 +10,7 @@ A static portfolio website hosted on Amazon S3.
 - Deployed a static portfolio website using S3 static website hosting
 
 ## Live website
-http://YOUR-BUCKET.s3-website.eu-north-1.amazonaws.com
-
+http://fahad-portfolio-2026.s3-website.eu-north-1.amazonaws.com
 ## Files
 - index.html - portfolio page
 - Module-3-Report.pdf - full report with screenshots
