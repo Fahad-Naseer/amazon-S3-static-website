@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fahad Naseer | Software Engineering Student</title>
+  <meta name="description" content="Portfolio of Fahad Naseer, a Software Engineering student building toward cloud and AI engineering.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- EXTERNAL CSS: the main design lives in css/style.css -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- INTERNAL CSS: small rules that belong to this page only -->
+  <style>
+    #welcome { color: var(--ac); font-weight: 500; margin-bottom: 16px; }
+    .table-note { margin-top: 12px; }
+  </style>
+</head>
+<body>
+
+  <header class="nav">
+    <div class="wrap">
+      <strong class="brand">Fahad Naseer</strong>
+      <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <!-- Dark mode button: JavaScript toggles the dark-mode class -->
+      <button class="btn small" id="themeBtn" type="button" aria-pressed="false">Dark mode</button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- HOME -->
+    <section id="home" class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p id="welcome"></p>
+          <h1>Fahad<br>Naseer</h1>
+          <p class="lead">Software Engineering student building toward cloud and AI engineering.</p>
+          <div class="actions">
+            <a class="btn pri" href="#projects">View projects</a>
+            <a class="btn" href="#contact">Contact</a>
+          </div>
+        </div>
+        <figure>
+          <div class="photo"><img src="images/profile.jpg" alt="Portrait of Fahad Naseer in a navy blazer and white shirt"></div>
+          <figcaption class="mono">Lahore, Pakistan</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ABOUT ME -->
+    <section id="about">
+      <div class="wrap split fade">
+        <div>
+          <h2>About me</h2>
+          <p>I study Software Engineering at Superior University Lahore. My goal is to become a Cloud Engineer who can also build with AI, because systems that run well in the cloud and use AI well are in short supply.</p>
+          <!-- INLINE CSS: style attribute on one element -->
+          <p style="margin-top: 16px;">So far I have built management systems and a C++ event scheduler, and I am working through networking, algorithms and Python. Next I am moving those foundations onto cloud platforms.</p>
+        </div>
+        <div>
+          <table>
+            <caption>Education</caption>
+            <tbody>
+              <tr><th scope="row">Degree</th><td>BS Software Engineering</td></tr>
+              <tr><th scope="row">University</th><td>Superior University Lahore</td></tr>
+              <tr><th scope="row">Current semester</th><td>5th semester</td></tr>
+              <tr><th scope="row">GPA</th><td>3.5</td></tr>
+              <tr><th scope="row">Coursework</th><td>Computer Networks, Analysis of Algorithms, Linear Algebra, Software Requirements Engineering, Python and OOP</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="wrap split reverse fade">
+        <div>
+          <h2>Skills</h2>
+          <div class="tabs" id="tabs" role="group" aria-label="Skill categories">
+            <button type="button" data-key="Languages" aria-pressed="true">Languages</button>
+            <button type="button" data-key="Networking" aria-pressed="false">Networking</button>
+            <button type="button" data-key="Core CS" aria-pressed="false">Core CS</button>
+            <button type="button" data-key="Cloud" aria-pressed="false">Cloud</button>
+          </div>
+        </div>
+        <ul class="skill-list" id="skillList" aria-live="polite">
+          <li>C++</li>
+          <li>Python</li>
+          <li>JavaScript</li>
+          <li>SQL (MSSQL)</li>
+          <li>HTML5 and CSS3</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="wrap fade">
+        <h2>Projects</h2>
+        <div id="projectList" aria-live="polite"></div>
+        <button class="btn" id="moreBtn" type="button" aria-expanded="false">Show more projects</button>
+      </div>
+    </section>
+
+    <!-- CONTACT ME -->
+    <section id="contact">
+      <div class="wrap split fade">
+        <div>
+          <h2>Contact me</h2>
+          <p>Open to internships, junior roles and project work. Write to me directly or use the form.</p>
+          <div class="links">
+            <div><button class="btn" id="copyBtn" type="button">Copy email address</button> <span class="mono" id="copyMsg" role="status"></span></div>
+            <p class="mono">fhdnaseer009@gmail.com</p>
+            <a href="https://github.com/Fahad-Naseer" rel="noopener">github.com/Fahad-Naseer</a>
+          </div>
+        </div>
+        <form id="contactForm" novalidate>
+          <div>
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+            <div class="error" id="nameError"></div>
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+            <div class="error" id="emailError"></div>
+          </div>
+          <div>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="6" required></textarea>
+            <div class="error" id="messageError"></div>
+          </div>
+          <div>
+            <button class="btn pri" type="submit">Send message</button>
+            <p class="mono" id="formStatus" role="status"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PRIVACY POLICY and TERMS pages (shown when the footer links are clicked) -->
+  <article id="privacyPage" class="legal wrap" hidden>
+    <h2>Privacy Policy</h2>
+    <p class="mono">Last updated: November 2026</p>
+    <h3>What this site collects</h3>
+    <p>This site has no accounts and no analytics. The contact form asks for your name, email address and message. It is a frontend demonstration: the details are checked in your browser and are not sent or stored anywhere.</p>
+    <h3>Third parties</h3>
+    <p>Fonts load from Google Fonts. If this site is hosted online, the hosting provider may keep standard server logs such as IP address and browser type. This site sets no tracking cookies. Your light or dark mode choice is saved only in your own browser.</p>
+    <h3>Questions</h3>
+    <p>Write to fhdnaseer009@gmail.com.</p>
+    <p><a href="#home">Back to portfolio</a></p>
+  </article>
+
+  <article id="termsPage" class="legal wrap" hidden>
+    <h2>Terms of Service</h2>
+    <p class="mono">Last updated: November 2026</p>
+    <h3>Use of this site</h3>
+    <p>This website presents the work and background of Fahad Naseer. You may browse and link to it. Do not copy or present its text, code or photographs as your own without permission.</p>
+    <h3>Project content</h3>
+    <p>Projects are shown for learning and demonstration and are provided as is, without warranty.</p>
+    <h3>Changes</h3>
+    <p>These terms and this site may be updated at any time. Questions go to fhdnaseer009@gmail.com.</p>
+    <p><a href="#home">Back to portfolio</a></p>
+  </article>
+
+  <footer>
+    <div class="wrap">
+      <span class="mono">Fahad Naseer, Lahore</span>
+      <span><a href="#privacy">Privacy Policy</a> <a href="#terms">Terms of Service</a></span>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
